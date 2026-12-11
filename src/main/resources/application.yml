@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: shop-demo
+
+  # NOTE: no spring.datasource.url / username / password here!
+  # Spring Boot reads them from the running compose.yaml container.
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # create the product table automatically (demo only)
+    show-sql: true
+
+  # Bonus: if you want to use the docker-compose plugin for Spring Boot, uncomment the following lines and run `./mvnw spring-boot:run` instead of `docker compose up` to start the app and the database together.
+#  docker:
+#    compose:
+#      lifecycle-management: start-only   # keep the container running after the app stops
